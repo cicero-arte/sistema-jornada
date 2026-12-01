@@ -1287,12 +1287,24 @@ select.mes-sel{padding:7px 10px;border:1px solid var(--border);border-radius:8px
   <div style="font-size:11px;color:var(--ink-muted);">Conectando ao Firebase</div>
 </div>
 
+<div id="login-prof" style="display:none;position:fixed;inset:0;background:#fff;z-index:10000;align-items:center;justify-content:center;padding:24px;">
+  <div style="width:100%;max-width:340px;font-family:'Lato',sans-serif;text-align:center;">
+    <div style="font-size:22px;font-weight:900;color:var(--ink);margin-bottom:6px;">Acesso do professor</div>
+    <div style="font-size:13px;color:var(--ink-muted);margin-bottom:18px;">Entre com o e-mail e a senha do Firebase.</div>
+    <input id="login-email" type="email" autocomplete="username" placeholder="E-mail" style="width:100%;padding:12px 14px;border:1.5px solid #1a1a1a;border-radius:8px;font-size:15px;box-sizing:border-box;margin-bottom:10px;">
+    <input id="login-senha" type="password" autocomplete="current-password" placeholder="Senha" onkeydown="if(event.key==='Enter')entrarProfessor()" style="width:100%;padding:12px 14px;border:1.5px solid #1a1a1a;border-radius:8px;font-size:15px;box-sizing:border-box;margin-bottom:10px;">
+    <button onclick="entrarProfessor()" class="splash-btn" style="margin-top:0;">Entrar</button>
+    <div id="login-erro" style="display:none;color:#c0392b;font-size:12px;margin-top:10px;"></div>
+  </div>
+</div>
+
 <div class="toast" id="toast">Salvo ✓</div>
 
 <script type="module">
 // ── FIREBASE ─────────────────────────────────────────────
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getStorage, ref as storageRef, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
 const firebaseConfig = {
@@ -1307,6 +1319,27 @@ const firebaseConfig = {
 const _app = initializeApp(firebaseConfig);
 const db = getFirestore(_app);
 const storage = getStorage(_app);
+const auth = getAuth(_app);
+const UID_PROFESSOR = "WWCWsIyLX2U2L2GQjwQx90HBtEo1";
+function garantirLogin(){
+  return new Promise(function(res){
+    onAuthStateChanged(auth, function(u){
+      const ov = document.getElementById('login-prof');
+      if(u && u.uid === UID_PROFESSOR){ if(ov) ov.style.display='none'; res(); }
+      else if(ov){ ov.style.display='flex'; }
+    });
+  });
+}
+async function entrarProfessor(){
+  const e = document.getElementById('login-email').value.trim();
+  const p = document.getElementById('login-senha').value;
+  const er = document.getElementById('login-erro');
+  er.style.display='none';
+  if(!e || !p){ er.textContent='Preencha e-mail e senha.'; er.style.display='block'; return; }
+  try{ await signInWithEmailAndPassword(auth, e, p); }
+  catch(x){ er.textContent='Não foi possível entrar. Confira e-mail e senha. (código: '+(x.code||x.message||'desconhecido')+')'; er.style.display='block'; }
+}
+window.entrarProfessor = entrarProfessor;
 const DOC_REF = doc(db, "sistema", "dados");
 
 let _salvandoDebounce = null;
@@ -3469,6 +3502,7 @@ async function iniciar(){
   const splash = document.getElementById('splash');
   const jaAutenticado = verificarAcesso();
   if(splash && !jaAutenticado) splash.style.display='flex';
+  await garantirLogin();
   await carregar();
   popularMeses();
   renderAlunos();
