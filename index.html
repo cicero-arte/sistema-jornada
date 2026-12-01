@@ -41,10 +41,6 @@ body{padding:0 16px;}
 .nav-salvar.salvando{opacity:0.6;cursor:wait;}
 .nav-salvar.erro{background:#fdf0ef;border-color:#f5c6c2;color:var(--red);}
 .nav-hamburger{display:none;}
-.ponto-novidade{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;margin-left:auto;border-radius:99px;background:#d93025;color:#fff;font-size:11px;font-weight:900;line-height:1;}
-.ponto-novidade[hidden]{display:none;}
-.nav-hamburger.tem-novidade{position:relative;}
-.nav-hamburger.tem-novidade::after{content:"";position:absolute;top:10px;right:2px;width:9px;height:9px;border-radius:50%;background:#d93025;}
 .nav-menu{display:none;}
 .app{background:var(--card);border-radius:0 12px 12px 0;border:1px solid var(--border);border-left:none;flex:1;min-width:0;}
 .tela{display:none;padding:20px;}
@@ -408,11 +404,9 @@ select.mes-sel{padding:7px 10px;border:1px solid var(--border);border-radius:8px
     <div class="splash-frase">O curso não tem começo nem fim definidos. Cada aluno entra e sai em qualquer ponto. Os conteúdos se repetem em níveis crescentes de profundidade, como uma espiral que sempre revisita os mesmos núcleos com mais complexidade.</div>
     <button class="splash-btn" onclick="verificarSenha()">Entrar na Jornada</button>
     <div id="splash-senha-wrap" style="display:none;width:100%;max-width:320px;margin:0 auto;">
-      <input type="email" id="splash-email-input" placeholder="E-mail" autocomplete="username" style="width:100%;padding:12px 16px;border:1.5px solid #1a1a1a;border-radius:8px;font-family:'Lato',sans-serif;font-size:15px;margin-bottom:10px;box-sizing:border-box;" onkeydown="if(event.key==='Enter')document.getElementById('splash-senha-input').focus()">
-      <input type="password" id="splash-senha-input" placeholder="Senha" autocomplete="current-password" style="width:100%;padding:12px 16px;border:1.5px solid #1a1a1a;border-radius:8px;font-family:'Lato',sans-serif;font-size:15px;margin-bottom:10px;box-sizing:border-box;" onkeydown="if(event.key==='Enter')confirmarSenha()">
-      <button class="splash-btn" onclick="confirmarSenha()" style="margin-top:0;">Entrar</button>
-      <div id="splash-senha-erro" style="color:#c0392b;font-size:12px;margin-top:8px;display:none;">E-mail ou senha incorretos. Tente novamente.</div>
-      <div style="margin-top:10px;font-size:12px;"><a href="#" onclick="esqueciSenha();return false;" style="color:inherit;">Esqueci a senha</a></div>
+      <input type="password" id="splash-senha-input" placeholder="Senha de acesso" style="width:100%;padding:12px 16px;border:1.5px solid #1a1a1a;border-radius:8px;font-family:'Lato',sans-serif;font-size:15px;margin-bottom:10px;box-sizing:border-box;" onkeydown="if(event.key==='Enter')confirmarSenha()">
+      <button class="splash-btn" onclick="confirmarSenha()" style="margin-top:0;">Confirmar</button>
+      <div id="splash-senha-erro" style="color:#c0392b;font-size:12px;margin-top:8px;display:none;">Senha incorreta. Tente novamente.</div>
     </div>
     <div class="splash-contato">Cícero Lopes · CL Graphic Design &amp; Ilustração · <a href="https://www.cicero.art.br" target="_blank">cicero.art.br</a></div>
   </div>
@@ -434,7 +428,6 @@ select.mes-sel{padding:7px 10px;border:1px solid var(--border);border-radius:8px
   <button class="nav-btn" data-tela="materiais" onclick="ir('materiais',this)"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg> <span>Materiais</span></button>
   <button class="nav-btn" data-tela="certificados" onclick="ir('certificados',this)"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg> <span>Certif.</span></button>
   <button class="nav-btn" data-tela="avaliacao" onclick="ir('avaliacao',this)"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg> <span>Avaliação</span></button>
-  <a class="nav-btn" href="inscricoes.html" style="text-decoration:none"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" y1="8" x2="19" y2="14"></line><line x1="22" y1="11" x2="16" y2="11"></line></svg> <span>Inscrições</span><b class="ponto-novidade" hidden></b></a>
   <button class="nav-btn" data-tela="email" onclick="ir('email',this)"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg> <span>E-mail</span></button>
   <button class="nav-btn" data-tela="ia" onclick="ir('ia',this)"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg> <span>IA</span></button>
   <button class="nav-btn" data-tela="config" onclick="ir('config',this)"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg> <span>Config</span></button>
@@ -451,7 +444,6 @@ select.mes-sel{padding:7px 10px;border:1px solid var(--border);border-radius:8px
     <button class="nav-btn" data-tela="materiais" onclick="ir('materiais',this);fecharNavMenu()">📄 Materiais</button>
     <button class="nav-btn" data-tela="certificados" onclick="ir('certificados',this);fecharNavMenu()">🎓 Certificados</button>
     <button class="nav-btn" data-tela="avaliacao" onclick="ir('avaliacao',this);fecharNavMenu()">📋 Avaliação</button>
-    <a class="nav-btn" href="inscricoes.html" style="text-decoration:none">🖊️ Inscrições <b class="ponto-novidade" hidden></b></a>
     <button class="nav-btn" data-tela="email" onclick="ir('email',this);fecharNavMenu()">✉️ E-mail</button>
     <button class="nav-btn" data-tela="ia" onclick="ir('ia',this);fecharNavMenu()">🤖 IA</button>
     <button class="nav-btn" data-tela="config" onclick="ir('config',this);fecharNavMenu()">⚙️ Config</button>
@@ -464,8 +456,6 @@ select.mes-sel{padding:7px 10px;border:1px solid var(--border);border-radius:8px
       <div class="sec-title" style="margin:0;">Alunos</div>
       <button class="btn btn-primary btn-sm" onclick="abrirModal()">+ Novo aluno</button>
     </div>
-    <div id="matriculas-novas"></div>
-    <div id="backup-aviso"></div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
       <div style="display:flex;gap:4px;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:3px;flex-wrap:wrap;">
         <button id="alunos-btn-ativo" class="cresc-periodo-btn" onclick="setAlunosFiltroStatus('ativo')">Ativos</button>
@@ -787,29 +777,18 @@ select.mes-sel{padding:7px 10px;border:1px solid var(--border);border-radius:8px
       <div class="field">
         <label>Chave API Anthropic</label>
         <input id="cfg-apiKey" type="password" placeholder="sk-ant-..." autocomplete="off">
-        <div style="font-size:11px;color:var(--ink-muted);margin-top:4px;">Necessária para usar o Assistente IA. Obtida em <a href="https://console.anthropic.com" target="_blank" style="color:var(--warm);">console.anthropic.com</a>. Fica salva só neste navegador, não vai para o banco de dados. Em outro aparelho, digite de novo.</div>
+        <div style="font-size:11px;color:var(--ink-muted);margin-top:4px;">Necessária para usar o Assistente IA. Obtida em <a href="https://console.anthropic.com" target="_blank" style="color:var(--warm);">console.anthropic.com</a>. Salva junto com os dados do sistema.</div>
       </div>
     </div>
     <div class="config-section" style="margin-top:16px;">
       <div class="config-section-title">Sessão</div>
-      <p style="font-size:13px;color:var(--ink-soft);margin-bottom:14px;line-height:1.6;">O acesso fica salvo neste navegador até você sair. Ao terminar de usar um computador compartilhado, use o botão abaixo.</p>
+      <p style="font-size:13px;color:var(--ink-soft);margin-bottom:14px;line-height:1.6;">O acesso fica salvo neste navegador por 10 dias. Se quiser sair antes disso, por exemplo ao terminar de usar um computador compartilhado, use o botão abaixo.</p>
       <button class="btn" style="border:1.5px solid #c0392b;color:#c0392b;background:transparent;" onclick="sairDaJornada()">Sair da Jornada</button>
     </div>
     <button class="btn btn-primary" onclick="salvarConfig()">Salvar configurações</button>
     <div class="config-section" style="margin-top:16px;">
       <div class="config-section-title">Backup dos dados</div>
-      <p style="font-size:13px;color:var(--ink-soft);margin-bottom:14px;line-height:1.6;">Os dados ficam no Firebase (Google), que também guarda cópias automáticas do banco. Aqui o app guarda uma cópia completa no seu computador: sozinho, na pasta escolhida, ou na hora, pelo botão "Exportar backup".</p>
-      <div style="background:var(--card);border-radius:10px;padding:12px 14px;margin-bottom:14px;">
-        <div style="font-weight:700;font-size:13px;margin-bottom:8px;">Backup automático no computador</div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-          <button class="btn btn-neutral" onclick="escolherPastaBackup()">📁 Escolher pasta</button>
-          <select id="backup-freq" onchange="mudarFreqBackup(this.value)" style="padding:8px;border-radius:8px;border:1px solid var(--border);font-family:inherit;">
-            <option value="1">Uma vez por dia</option>
-            <option value="7">Uma vez por semana</option>
-          </select>
-        </div>
-        <div id="backup-auto-info" style="margin-top:8px;font-size:12px;color:var(--ink-muted);line-height:1.5;"></div>
-      </div>
+      <p style="font-size:13px;color:var(--ink-soft);margin-bottom:14px;line-height:1.6;">Os dados ficam salvos no seu navegador. Faça exportações periódicas para não perder nada caso o navegador seja limpo ou o computador precise ser formatado.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
         <button class="btn btn-primary" onclick="exportarDados()">⬇️ Exportar backup</button>
         <button class="btn btn-neutral" onclick="document.getElementById('input-importar').click()">⬆️ Importar backup</button>
@@ -1313,9 +1292,8 @@ select.mes-sel{padding:7px 10px;border:1px solid var(--border);border-radius:8px
 <script type="module">
 // ── FIREBASE ─────────────────────────────────────────────
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, doc, getDoc, setDoc, collection, getDocs, updateDoc, serverTimestamp, connectFirestoreEmulator } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { getStorage, ref as storageRef, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAlBkKt0rDkt6SBEsEXtxJvWbFH26fguGE",
@@ -1329,27 +1307,9 @@ const firebaseConfig = {
 const _app = initializeApp(firebaseConfig);
 const db = getFirestore(_app);
 const storage = getStorage(_app);
-const auth = getAuth(_app);
-// Só para testes no computador do desenvolvedor (localhost com ?emulador): usa o emulador, nunca o projeto real.
-if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).has('emulador')) {
-  const { connectAuthEmulator } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
-  connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
-  connectFirestoreEmulator(db, "127.0.0.1", 8085);
-}
 const DOC_REF = doc(db, "sistema", "dados");
 
-// Só grava depois que os dados reais foram carregados. Evita gravar os dados de exemplo por cima dos reais.
-let _dadosCarregados = false;
-const CHAVE_API_LOCAL = 'jornada_api_key';
-
 let _salvandoDebounce = null;
-
-// A chave da API fica só neste navegador (localStorage), nunca no banco de dados.
-function _cfgSemChave(){
-  const c = {...cfg};
-  delete c.apiKey;
-  return c;
-}
 
 function _payload(){
   return {
@@ -1357,7 +1317,7 @@ function _payload(){
     pid: pid,
     statusItens: JSON.stringify(statusItens),
     notasItens: JSON.stringify(notasItens),
-    cfg: JSON.stringify(_cfgSemChave()),
+    cfg: JSON.stringify(cfg),
     vrSet: JSON.stringify([...vrSet]),
     folhas: JSON.stringify(folhas),
     avulsos: JSON.stringify(avulsos),
@@ -1368,7 +1328,6 @@ function _payload(){
 let _salvandoImediatoDebounce = null;
 
 function salvarImediato(){
-  if(!_dadosCarregados) return;
   clearTimeout(_salvandoImediatoDebounce);
   _salvandoImediatoDebounce = setTimeout(async ()=>{
     try{
@@ -1379,7 +1338,6 @@ function salvarImediato(){
 }
 
 function salvar(){
-  if(!_dadosCarregados) return;
   clearTimeout(_salvandoDebounce);
   _salvandoDebounce = setTimeout(async ()=>{
     try{
@@ -1392,7 +1350,6 @@ function salvar(){
 async function salvarForcado(){
   const btn = document.getElementById('btn-salvar-forcado');
   if(!btn) return;
-  if(!_dadosCarregados){ alert('Os dados ainda não foram carregados. Nada foi salvo, para não apagar os dados gravados.'); return; }
   btn.textContent = '⏳ Salvando…';
   btn.classList.add('salvando');
   btn.classList.remove('erro');
@@ -1423,8 +1380,6 @@ async function carregar(){
       if(d.statusItens) statusItens = JSON.parse(d.statusItens);
       if(d.notasItens) notasItens = JSON.parse(d.notasItens);
       if(d.cfg) cfg = {...cfg, ...JSON.parse(d.cfg)};
-      // Migração: se a chave ainda estiver no banco, passa para este navegador. Ela sai do banco no próximo salvamento.
-      if(cfg.apiKey && !localStorage.getItem(CHAVE_API_LOCAL)) localStorage.setItem(CHAVE_API_LOCAL, cfg.apiKey);
       if(d.vrSet) vrSet = new Set(JSON.parse(d.vrSet));
       if(d.folhas) folhas = JSON.parse(d.folhas);
       if(d.avulsos) avulsos = JSON.parse(d.avulsos);
@@ -1432,19 +1387,12 @@ async function carregar(){
       metodoGarantir();
       migrarTemasAntigos();
     }
-    cfg.apiKey = localStorage.getItem(CHAVE_API_LOCAL) || '';
-    _dadosCarregados = true;
-    return true;
-  }catch(e){
-    console.error('Erro ao carregar:', e);
-    alert('Não foi possível carregar os dados (' + (e.code || e.message) + '). Nada será salvo até os dados carregarem. Confira a internet e entre de novo.');
-    return false;
-  }
+  }catch(e){ console.error('Erro ao carregar:', e); }
 }
 
 function showToast(){const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1600);}
 
-let cfg={empresa:'CL Graphic Design & Ilustração',cnpj:'01.119.869/0001-12',rep:'CÍCERO LOPES DA COSTA',qual:'Casado, Designer Gráfico e Jornalista Ilustrador',cpf:'',end:'',local:'consultório da Dra. Marcília Campos',logo:'',rodape:'CL Graphic Design & Ilustração · CNPJ 01.119.869/0001-12 · Sobradinho-DF',pix:'',apiKey:''};
+let cfg={empresa:'CL Graphic Design & Ilustração',cnpj:'01.119.869/0001-12',rep:'CÍCERO LOPES DA COSTA',qual:'Casado, Designer Gráfico e Jornalista Ilustrador',cpf:'912.135.417-00',end:'Quadra Q 9 Ar 15, número 106 - Sobradinho, Brasília - DF, 73.036-715',local:'consultório da Dra. Marcília Campos',logo:'',rodape:'CL Graphic Design & Ilustração · CNPJ 01.119.869/0001-12 · Sobradinho-DF',pix:'',apiKey:''};
 let alunos=[
   {id:1,nome:'Aluno 1',nasc:'',perfil:'Adolescente Juvenil (15–17)',resp:'Responsável 1',cpfResp:'',tel:'',email:'',endResp:'',valorCheio:440,valorPromo:240,valorVR:35,dataInicio:'',dataContrato:'',obs:'Altas habilidades.',avatar:'#d4825a',freq:{},pag:{}},
   {id:2,nome:'Aluno 2',nasc:'',perfil:'Adolescente Juvenil (15–17)',resp:'Responsável 2',cpfResp:'',tel:'',email:'',endResp:'',valorCheio:440,valorPromo:240,valorVR:35,dataInicio:'',dataContrato:'',obs:'',avatar:'#7a9e87',freq:{},pag:{}},
@@ -2654,7 +2602,7 @@ async function freqMelhorarIA(textareaId, alunoId, key, btn){
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         apiKey: cfg.apiKey,
-        model: 'claude-sonnet-4-5',
+        model: 'claude-sonnet-5-5',
         max_tokens: 2000,
         system: 'Você recebe anotações rápidas ou uma transcrição de voz, feitas por um professor de desenho logo após uma aula, sobre um aluno específico. A mensagem pode vir precedida de uma linha "[Contexto do aluno: ...]" com idade e perfil, apenas informativa, não faz parte do relato. Use essa informação para calibrar a linguagem e as sugestões ao perfil etário do aluno, sem repeti-la no texto final. Reescreva em português correto, mantendo exatamente os fatos relatados, sem inventar informações novas e sem cortar nada. O tamanho do texto acompanha o que for necessário para não perder nenhum detalhe, sem limite artificial.\n\nFORMATAÇÃO OBRIGATÓRIA: responda em texto corrido puro, sem markdown de nenhum tipo. Proibido usar #, ##, ###, *, **, ***, -, ---, _, |, ou qualquer símbolo de marcação. Não use títulos nem listas com marcadores. Se precisar separar partes do texto (por exemplo, o relato dos fatos e depois a leitura pedagógica), use apenas parágrafos separados por uma linha em branco, nunca um símbolo antes do parágrafo.\n\nSe a anotação for uma observação pedagógica do dia a dia, devolva algo direto, situando-a no pilar técnico envolvido (linha e gesto, forma e proporção, luz e sombra, perspectiva e espaço, materiais e superfícies) ou no momento do currículo em espiral quando fizer sentido.\n\nSe a anotação descrever um incidente, conflito, crise emocional do aluno (chorar, ficar nervoso, rasgar material) ou qualquer situação sensível relatada pelo aluno ou pela família: primeiro registre os fatos na íntegra e na ordem em que aconteceram, com tom sóbrio e cuidadoso. Depois, acrescente uma breve leitura pedagógica da situação e sugestões práticas de conduta em sala para o professor, considerando a faixa etária do aluno quando informada, como um colega experiente aconselharia. Cícero é designer gráfico e professor de desenho, sem formação em saúde: não diagnostique, não nomeie condições de saúde mental, não prescreva tratamento. Se a situação sugerir risco ao bem-estar do aluno, inclua a orientação de comunicar o responsável, sem gerar alarmismo.\n\nNão cite teóricos nem use termos técnicos de neurociência aqui. Devolva apenas o texto final, sem comentários, sem aspas ao redor do texto.',
         messages: [{ role: 'user', content: contextoAluno + textoOriginal }]
@@ -3444,18 +3392,14 @@ function copiarContrato(){navigator.clipboard.writeText(document.getElementById(
 function imprimirContrato(){const c=document.getElementById('contrato-html').innerHTML;const j=window.open('','_blank');j.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Contrato</title><style>body{font-family:\'Times New Roman\',serif;font-size:13px;line-height:1.8;color:#111;padding:40px;max-width:800px;margin:0 auto;}h2{text-align:center;font-size:15px;letter-spacing:1px;margin-bottom:20px;}h3{font-size:13px;font-weight:bold;margin:18px 0 6px;}p{margin-bottom:10px;text-align:justify;}.rodape{margin-top:40px;border-top:1px solid #ccc;padding-top:16px;font-size:11px;color:#666;text-align:center;}@media print{@page{margin:2cm;}}</style></head><body>'+c+'</body></html>');j.document.close();setTimeout(()=>j.print(),400);}
 
 
-// Tudo o que o app grava em sistema/dados (antes ficavam de fora folhas, avulsos e vrSet).
-function dadosBackup(){
-  metodoGarantir();
-  return {versaoBackup:2,alunos,pid,statusItens,notasItens,cfg:_cfgSemChave(),vrSet:[...vrSet],folhas,avulsos,metodo,exportadoEm:new Date().toLocaleString('pt-BR')};
-}
-function nomeBackup(){
-  const now=new Date();
-  return 'jornada_backup_'+now.toISOString().slice(0,10)+'_'+now.toTimeString().slice(0,8).replace(/:/g,'-')+'.json';
-}
 async function exportarDados(){
-  const json=JSON.stringify(dadosBackup(),null,2);
-  const nomeArquivo=nomeBackup();
+  metodoGarantir();
+  const backup={alunos,pid,statusItens,notasItens,cfg,metodo,exportadoEm:new Date().toLocaleString('pt-BR')};
+  const json=JSON.stringify(backup,null,2);
+  const now=new Date();
+  const data=now.toISOString().slice(0,10);
+  const hora=now.toTimeString().slice(0,8).replace(/:/g,'-');
+  const nomeArquivo='jornada_backup_'+data+'_'+hora+'.json';
 
   if(window.showSaveFilePicker){
     try{
@@ -3466,7 +3410,6 @@ async function exportarDados(){
       const writable=await handle.createWritable();
       await writable.write(json);
       await writable.close();
-      marcarBackupFeito();
       document.getElementById('backup-info').textContent='Backup salvo em '+new Date().toLocaleString('pt-BR');
     }catch(err){
       if(err.name==='AbortError'){
@@ -3487,7 +3430,6 @@ async function exportarDados(){
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
-  marcarBackupFeito();
   document.getElementById('backup-info').textContent='Backup exportado em '+new Date().toLocaleString('pt-BR')+' (navegador sem suporte a escolha de pasta, foi para a pasta de Downloads padrão)';
 }
 
@@ -3508,9 +3450,6 @@ function importarDados(input){
       notasItens=backup.notasItens||{};
       if(backup.cfg) cfg={...cfg,...backup.cfg};
       if(backup.metodo) metodo=backup.metodo;
-      if(Array.isArray(backup.vrSet)) vrSet=new Set(backup.vrSet);
-      if(Array.isArray(backup.folhas)) folhas=backup.folhas;
-      if(Array.isArray(backup.avulsos)) avulsos=backup.avulsos;
       salvar();
       renderAlunos();
       preencherConfig();
@@ -3523,27 +3462,17 @@ function importarDados(input){
   reader.readAsText(file);
 }
 
-function salvarConfig(){['empresa','cnpj','rep','qual','cpf','end','local','logo','rodape','pix','apiKey'].forEach(k=>{cfg[k]=document.getElementById('cfg-'+k).value;});if(cfg.apiKey)localStorage.setItem(CHAVE_API_LOCAL,cfg.apiKey);else localStorage.removeItem(CHAVE_API_LOCAL);salvar();}
+function salvarConfig(){['empresa','cnpj','rep','qual','cpf','end','local','logo','rodape','pix','apiKey'].forEach(k=>{cfg[k]=document.getElementById('cfg-'+k).value;});salvar();}
 function preencherConfig(){['empresa','cnpj','rep','qual','cpf','end','local','logo','rodape','pix','apiKey'].forEach(k=>{document.getElementById('cfg-'+k).value=cfg[k]||'';});}
 
-function iniciar(){
+async function iniciar(){
   const splash = document.getElementById('splash');
-  const loading = document.getElementById('splash-loading');
-  onAuthStateChanged(auth, async (user)=>{
-    if(!user){
-      _dadosCarregados = false;
-      if(splash) splash.style.display='flex';
-      return;
-    }
-    if(splash) splash.style.display='none';
-    if(loading) loading.style.display='flex';
-    await carregar();
-    if(loading) loading.style.display='none';
-    popularMeses();
-    renderAlunos();
-    verificarMatriculas();
-    verificarBackupAuto();
-  });
+  const jaAutenticado = verificarAcesso();
+  if(splash && !jaAutenticado) splash.style.display='flex';
+  await carregar();
+  popularMeses();
+  renderAlunos();
+  if(splash && jaAutenticado) splash.style.display='none';
 }
 iniciar();
 
@@ -3798,41 +3727,52 @@ function avalToggleRubrica() {
   else { el.classList.add('open'); lnk.textContent = '▲ ocultar tabela'; }
 }
 
-// ── ACESSO (login do Firebase) ─────────────────────────
+// ── SENHA DE ACESSO ──────────────────────────────────────
+const SENHA_HASH = '5064583e18550f2dabf630be60b2b4dd20b5b66c1bc7d534e3c5166d00087d39';
+
+async function hashSenha(senha) {
+  const encoder = new TextEncoder();
+  const data = encoder.encode(senha);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function verificarAcesso() {
+  const expiry = localStorage.getItem('jornada_auth_expiry');
+  if (expiry && Date.now() < parseInt(expiry)) {
+    return true;
+  }
+  localStorage.removeItem('jornada_auth_expiry');
+  return false;
+}
+
 function sairDaJornada() {
-  if(!confirm('Sair da Jornada? Você vai precisar entrar com e-mail e senha de novo.')) return;
-  signOut(auth).then(()=>location.reload());
+  if(!confirm('Sair da Jornada? Você vai precisar digitar a senha de novo para entrar.')) return;
+  localStorage.removeItem('jornada_auth_expiry');
+  location.reload();
 }
 
 function verificarSenha() {
   document.getElementById('splash-senha-wrap').style.display = 'block';
   document.querySelector('.splash-btn').style.display = 'none';
-  setTimeout(() => document.getElementById('splash-email-input').focus(), 100);
+  setTimeout(() => document.getElementById('splash-senha-input').focus(), 100);
 }
 
 async function confirmarSenha() {
-  const email = document.getElementById('splash-email-input').value.trim();
-  const senha = document.getElementById('splash-senha-input').value;
+  const input = document.getElementById('splash-senha-input').value;
+  const hash = await hashSenha(input);
   const erroEl = document.getElementById('splash-senha-erro');
-  erroEl.style.display = 'none';
-  try {
-    await signInWithEmailAndPassword(auth, email, senha);
-    document.getElementById('splash-senha-input').value = '';
-  } catch (e) {
-    erroEl.textContent = (e.code === 'auth/too-many-requests')
-      ? 'Muitas tentativas. Espere alguns minutos ou use "Esqueci a senha".'
-      : (e.code === 'auth/network-request-failed' ? 'Sem conexão com a internet.' : 'E-mail ou senha incorretos. Tente novamente.');
+  if (hash === SENHA_HASH) {
+    const expiry = Date.now() + (10 * 24 * 60 * 60 * 1000); // 10 dias
+    localStorage.setItem('jornada_auth_expiry', String(expiry));
+    document.getElementById('splash').style.display = 'none';
+    erroEl.style.display = 'none';
+  } else {
     erroEl.style.display = 'block';
     document.getElementById('splash-senha-input').value = '';
     document.getElementById('splash-senha-input').focus();
   }
-}
-
-async function esqueciSenha() {
-  const email = document.getElementById('splash-email-input').value.trim();
-  if (!email) { alert('Digite o seu e-mail no campo acima e clique de novo em "Esqueci a senha".'); return; }
-  try { await sendPasswordResetEmail(auth, email); } catch (e) {}
-  alert('Se este e-mail tiver acesso, chega em instantes uma mensagem para criar uma senha nova.');
 }
 
 
@@ -4457,7 +4397,7 @@ async function iaEnviar() {
     const response = await fetch('https://jornada-ia.cicero-arte.workers.dev/', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ apiKey: cfg.apiKey, model: 'claude-sonnet-4-5', max_tokens: 8192, system: IA_SYSTEM + iaBlocoMetodo(), messages: iaHistorico })
+      body: JSON.stringify({ apiKey: cfg.apiKey, model: 'claude-sonnet-5-5', max_tokens: 8192, system: IA_SYSTEM + iaBlocoMetodo(), messages: iaHistorico })
     });
     const data = await response.json();
     if (data.error) throw new Error(data.error.message || 'Erro da API');
@@ -4583,7 +4523,7 @@ iaRestaurar();
 
 // ── FIM ASSISTENTE IA ─────────────────────────────────────
 
-window.verificarSenha=verificarSenha; window.confirmarSenha=confirmarSenha; window.esqueciSenha=esqueciSenha;
+window.verificarSenha=verificarSenha; window.confirmarSenha=confirmarSenha;
 window.abrirModal=abrirModal; window.abrirNFSe=abrirNFSe; window.avalImprimir=avalImprimir;
 window.avalReset=avalReset; window.avalSelNota=avalSelNota; window.avalSelecionarAluno=avalSelecionarAluno;
 window.avalToggleEscala=avalToggleEscala; window.avalToggleRubrica=avalToggleRubrica;
@@ -4627,151 +4567,6 @@ window.setCrescPeriodo=setCrescPeriodo;
 window.renderCrescimento=renderCrescimento;
 window.setAlunosFiltroStatus=setAlunosFiltroStatus; window.mudarStatusAluno=mudarStatusAluno; window.renderAlunos=renderAlunos;
 window.abrirNFSeAvulso=abrirNFSeAvulso;
-// ── MATRÍCULAS NOVAS (cadastro definitivo vindo da área de inscrições) ──
-// A família envia CPF e endereço pelo link de matrícula. Aqui o aviso abre o formulário
-// "Novo aluno" já preenchido com isso e com os dados da inscrição. Quem grava continua sendo o app.
-let _matriculasNovas = [], _matriculaEmCadastro = null;
-const _escM = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-async function verificarMatriculas(){
-  try{
-    const [ms, ins] = await Promise.all([getDocs(collection(db, 'matriculas')), getDocs(collection(db, 'inscricoes'))]);
-    const porCodigo = {};
-    ins.docs.forEach(d => { const x = d.data(); if (x.matricula && x.matricula.codigo) porCodigo[x.matricula.codigo] = { id: d.id, ...x }; });
-    _matriculasNovas = ms.docs.filter(m => !m.data().importado && porCodigo[m.id]).map(m => ({ codigo: m.id, m: m.data(), ins: porCodigo[m.id] }));
-    // Ponto vermelho no menu: inscrições ainda sem a sua revisão + matrículas novas.
-    const aRevisar = ins.docs.filter(d => !d.data().status).length;
-    marcarNovidades(aRevisar + _matriculasNovas.length);
-  }catch(e){ console.error('Matrículas novas:', e); _matriculasNovas = []; }
-  renderMatriculasNovas();
-}
-function marcarNovidades(n){
-  document.querySelectorAll('.ponto-novidade').forEach(el => { el.textContent = n > 9 ? '9+' : String(n); el.hidden = !n; el.title = n + (n === 1 ? ' novidade' : ' novidades') + ' em Inscrições'; });
-  const h = document.getElementById('hamburger'); if (h) h.classList.toggle('tem-novidade', n > 0);
-  document.title = (n ? '(' + n + ') ' : '') + document.title.replace(/^\(\d+\+?\) /, '');
-}
-// Confere de novo a cada 5 minutos enquanto o app estiver aberto.
-setInterval(() => { if (auth.currentUser) verificarMatriculas(); }, 5 * 60 * 1000);
-function renderMatriculasNovas(){
-  const el = document.getElementById('matriculas-novas'); if (!el) return;
-  el.innerHTML = _matriculasNovas.map((x, i) => `<div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#FEF3E2;border-radius:10px;padding:10px 14px;margin-bottom:10px;">
-    <span><b>Matrícula nova:</b> ${_escM(x.ins.nome)} · ${_escM(x.ins.modalidade)}${x.ins.revisao && x.ins.revisao.fase ? ' · fase ' + _escM(x.ins.revisao.fase) : ''}</span>
-    <button class="btn btn-primary btn-sm" onclick="abrirMatriculaNova(${i})">Abrir no cadastro</button></div>`).join('');
-}
-function abrirMatriculaNova(i){
-  const x = _matriculasNovas[i]; if (!x) return;
-  abrirModal();
-  const ins = x.ins, m = x.m;
-  const set = (id, v) => { const e = document.getElementById(id); if (e) e.value = v || ''; };
-  const idade = Number(ins.idade) || 0;
-  const contratante = ins.menor ? ins.responsavel : (m.contratanteProprioAluno ? ins.nome : m.contratanteNome);
-  const cpf = String(m.cpf || '').replace(/^(\d{3})(\d{3})(\d{3})(\d{2})$/, '$1.$2.$3-$4');
-  const cep = String(m.cep || '').replace(/^(\d{5})(\d{3})$/, '$1-$2');
-  const endereco = [m.logradouro, m.conjunto, m.numero ? 'nº ' + m.numero : '', m.complemento, m.bairro, (m.cidade || '') + '-' + (m.uf || ''), cep ? 'CEP ' + cep : ''].filter(Boolean).join(', ');
-  set('f-nome', ins.nome); set('f-nasc', ins.nascimento); calcularIdade();
-  set('f-perfil', idade <= 11 ? 'Infantil (8–11)' : idade <= 14 ? 'Adolescente Infanto-juvenil (12–14)' : idade <= 17 ? 'Adolescente Juvenil (15–17)' : 'Adulto Iniciante');
-  set('f-resp', contratante); set('f-cpf-resp', cpf);
-  set('f-tel', ins.whatsapp || (ins.usuarioWhatsapp ? '@' + ins.usuarioWhatsapp : ''));
-  set('f-email', ins.email); set('f-end-resp', endereco);
-  if (ins.comoConheceu) {
-    if (OPCOES_ORIGEM_FIXAS.includes(ins.comoConheceu)) { set('f-origem', ins.comoConheceu); set('f-origem-outro', ''); }
-    else { set('f-origem', 'Outro'); set('f-origem-outro', ins.comoConheceu); }
-    toggleOrigemOutro('f-origem', 'f-origem-outro');
-  }
-  const pref = [(ins.dias || []).join(', '), (ins.periodos || []).join(', '), ins.outroHorario].filter(Boolean).join(' · ');
-  set('f-obs', [
-    'Matrícula pela avaliação online.' + (ins.revisao && ins.revisao.fase ? ' Fase identificada: ' + ins.revisao.fase + '.' : '') + ' Modalidade: ' + ins.modalidade + '.',
-    pref ? 'Preferência de dias e horários: ' + pref + '.' : '',
-    ins.estilo ? 'Estilo e personagens favoritos: ' + ins.estilo + '.' : '',
-    m.adaptacao ? 'Para adaptar as aulas (dado sensível, autorizado pela família): ' + m.adaptacao : ''
-  ].filter(Boolean).join('\n'));
-  document.getElementById('modal-titulo').textContent = 'Novo aluno (matrícula online)';
-  _matriculaEmCadastro = x;
-}
-async function marcarMatriculaImportada(x){
-  try{
-    await updateDoc(doc(db, 'matriculas', x.codigo), { importado: true, importadoEm: serverTimestamp() });
-    await updateDoc(doc(db, 'inscricoes', x.ins.id), { status: 'matriculado' });
-  }catch(e){ console.error('Não foi possível marcar a matrícula como adicionada:', e); }
-  _matriculasNovas = _matriculasNovas.filter(y => y !== x);
-  renderMatriculasNovas();
-  verificarMatriculas();
-}
-window.abrirMatriculaNova = abrirMatriculaNova;
-const _abrirModalOriginal = abrirModal, _editarAlunoOriginal = editarAluno, _confirmarAlunoOriginal = confirmarAluno;
-window.abrirModal = function(){ _matriculaEmCadastro = null; _abrirModalOriginal(); };
-window.editarAluno = function(id){ _matriculaEmCadastro = null; _editarAlunoOriginal(id); };
-window.confirmarAluno = function(){
-  const pend = _matriculaEmCadastro, antes = alunos.length;
-  _confirmarAlunoOriginal();
-  if (pend && alunos.length > antes) { _matriculaEmCadastro = null; marcarMatriculaImportada(pend); }
-};
-// ── BACKUP AUTOMÁTICO NO COMPUTADOR ──────────────────────
-// Guarda a pasta escolhida (IndexedDB deste navegador) e, quando passa o prazo, grava sozinho
-// um arquivo de backup completo nela. Se o navegador pedir permissão de novo, mostra um botão.
-const BK_ULTIMO = 'jornada_backup_ultimo', BK_FREQ = 'jornada_backup_freq';
-function bkDb(){ return new Promise((ok, falha) => { const r = indexedDB.open('jornada-backup', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => ok(r.result); r.onerror = () => falha(r.error); }); }
-async function bkGet(k){ const db = await bkDb(); return new Promise(ok => { const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => ok(q.result); q.onerror = () => ok(null); }); }
-async function bkSet(k, v){ const db = await bkDb(); return new Promise(ok => { const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(v, k); tx.oncomplete = () => ok(); tx.onerror = () => ok(); }); }
-function bkLer(k, padrao){ try { return localStorage.getItem(k) || padrao; } catch(e){ return padrao; } }
-function marcarBackupFeito(){ try { localStorage.setItem(BK_ULTIMO, new Date().toISOString()); } catch(e){} mostrarInfoBackup(); }
-function backupVencido(){
-  const ultimo = bkLer(BK_ULTIMO, ''), dias = Number(bkLer(BK_FREQ, '7')) || 7;
-  return !ultimo || (Date.now() - new Date(ultimo).getTime()) > (dias * 86400000 - 3600000);
-}
-async function mostrarInfoBackup(){
-  const el = document.getElementById('backup-auto-info'); if (!el) return;
-  const sel = document.getElementById('backup-freq'); if (sel) sel.value = bkLer(BK_FREQ, '7');
-  if (!window.showDirectoryPicker) { el.textContent = 'Este navegador não permite salvar sozinho numa pasta (use o Chrome ou o Edge no computador). Aqui, o app avisa quando estiver na hora e o backup vai para a pasta de Downloads com um clique.'; return; }
-  let pasta = null; try { pasta = await bkGet('pasta'); } catch(e){}
-  const ultimo = bkLer(BK_ULTIMO, '');
-  el.textContent = (pasta ? 'Pasta: ' + pasta.name + '. ' : 'Nenhuma pasta escolhida ainda. ') + (ultimo ? 'Último backup: ' + new Date(ultimo).toLocaleString('pt-BR') + '.' : 'Ainda não há backup registrado neste computador.');
-}
-async function gravarNaPasta(pasta){
-  const arq = await pasta.getFileHandle(nomeBackup(), { create: true });
-  const w = await arq.createWritable();
-  await w.write(JSON.stringify(dadosBackup(), null, 2));
-  await w.close();
-  marcarBackupFeito();
-}
-async function escolherPastaBackup(){
-  if (!window.showDirectoryPicker) { alert('Este navegador não permite escolher uma pasta. Use o Chrome ou o Edge no computador.'); return; }
-  try {
-    const pasta = await window.showDirectoryPicker({ id: 'jornada-backup', mode: 'readwrite' });
-    await bkSet('pasta', pasta);
-    await gravarNaPasta(pasta);
-    showToast();
-    document.getElementById('backup-aviso').innerHTML = '';
-  } catch(e) {
-    if (e.name !== 'AbortError') { console.error('Backup:', e); alert('Não foi possível usar essa pasta: ' + e.message); }
-  }
-}
-function mudarFreqBackup(v){ try { localStorage.setItem(BK_FREQ, v); } catch(e){} mostrarInfoBackup(); verificarBackupAuto(); }
-function avisoBackup(html){ const el = document.getElementById('backup-aviso'); if (el) el.innerHTML = html ? `<div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--brand-tint);border-radius:10px;padding:10px 14px;margin-bottom:10px;">${html}</div>` : ''; }
-async function verificarBackupAuto(){
-  mostrarInfoBackup();
-  if (!_dadosCarregados || !backupVencido()) { avisoBackup(''); return; }
-  let pasta = null;
-  if (window.showDirectoryPicker) { try { pasta = await bkGet('pasta'); } catch(e){} }
-  if (pasta) {
-    try {
-      if ((await pasta.queryPermission({ mode: 'readwrite' })) === 'granted') { await gravarNaPasta(pasta); avisoBackup(''); return; }
-    } catch(e) { console.warn('Backup automático:', e); }
-    avisoBackup('<span><b>Hora do backup.</b> O navegador pede a sua permissão para gravar na pasta "' + _escM(pasta.name) + '".</span><button class="btn btn-primary btn-sm" onclick="salvarBackupAgora()">Salvar backup</button>');
-    return;
-  }
-  if (window.showDirectoryPicker) avisoBackup('<span><b>Backup automático:</b> escolha uma vez a pasta do seu computador onde os backups serão guardados.</span><button class="btn btn-primary btn-sm" onclick="escolherPastaBackup()">Escolher pasta</button>');
-  else avisoBackup('<span><b>Hora do backup.</b> Clique para baixar a cópia completa dos dados.</span><button class="btn btn-primary btn-sm" onclick="exportarDados().then(()=>avisoBackup(\'\'))">Baixar backup</button>');
-}
-async function salvarBackupAgora(){
-  let pasta = null; try { pasta = await bkGet('pasta'); } catch(e){}
-  if (!pasta) return escolherPastaBackup();
-  try {
-    if ((await pasta.requestPermission({ mode: 'readwrite' })) !== 'granted') return;
-    await gravarNaPasta(pasta); avisoBackup(''); showToast();
-  } catch(e) { console.error('Backup:', e); alert('Não foi possível salvar o backup: ' + e.message); }
-}
-window.escolherPastaBackup = escolherPastaBackup; window.mudarFreqBackup = mudarFreqBackup;
-window.salvarBackupAgora = salvarBackupAgora; window.avisoBackup = avisoBackup; window.verificarBackupAuto = verificarBackupAuto;
 </script>
 
 <!-- POPUP NFSe MODELO (emissor nacional, Simples Nacional) -->
